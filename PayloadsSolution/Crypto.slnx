@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="SneakyShell/SneakyShell.vcxproj" Id="b6651d8a-96ba-41a2-8788-e9f6936c54a1" />
+</Solution>
