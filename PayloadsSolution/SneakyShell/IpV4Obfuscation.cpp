@@ -60,11 +60,107 @@ void IPv4Obfuscation::RevertToShell(
 
 void IPv4Obfuscation::PrintEncryptionInstructions()
 {
+	printf(R"(
+[i] IPv4 Obfuscation - Usage Instructions: 
+[i] Copy the generated IPv4 array (const char ips[N][16]) into your project.
+[i] Copy ONE of the decryption methods below:
+         Method 1: IPv4ToBytes()            -> Pure manual parsing, zero API calls.
+         Method 2: RevertToBytesViaWinApi() -> Uses RtlIpv4StringToAddressA (ntdll.dll).
+[i]  Allocate an output buffer of at least (ip_count * 4) bytes.
+[i] Call the chosen function and check the returned bool + out_len.
+[i] Note: If the original payload size was not a multiple of 4, trailing
+      padding bytes were added to complete the last IPv4 address.
 
+)");
 }
 
 void IPv4Obfuscation::PrintDecryptionCode()
 {
+	printf(R"(
+#include <windows.h>
+#include <stdint.h>
+
+// Method 1: Manual IPv4 to Bytes
+static bool IPv4ToBytes(
+    const char (*in_ips)[16],
+    size_t     in_ip_count,
+    uint8_t*   out_bytes,
+    size_t     out_max_len,
+    size_t*    out_len
+) {
+    if (!in_ips || !out_bytes || !out_len || in_ip_count == 0) return false;
+
+    size_t required = in_ip_count * 4;
+    if (out_max_len < required) return false;
+
+    for (size_t i = 0; i < in_ip_count; ++i) {
+        uint32_t val = 0;
+        int octet = 0;
+        bool has_digit = false;
+
+        for (const char* p = in_ips[i]; ; ++p) {
+            char c = *p;
+            if (c >= '0' && c <= '9') {
+                val = val * 10 + (uint32_t)(c - '0');
+                if (val > 255) return false;
+                has_digit = true;
+            } else if (c == '.' || c == '\0') {
+                if (!has_digit || octet >= 4) return false;
+                out_bytes[(i * 4) + octet++] = (uint8_t)val;
+                val = 0;
+                has_digit = false;
+
+                if (c == '\0') {
+                    if (octet != 4) return false;
+                    break;
+                }
+            } else {
+                return false;
+            }
+        }
+    }
+
+    *out_len = required;
+    return true;
+}
+
+// Method 2: via WinAPI (ntdll.dll)
+typedef LONG NTSTATUS;
+typedef NTSTATUS(NTAPI* fnRtlIpv4StringToAddressA)(
+    PCSTR S, BOOLEAN Strict, PCSTR* Terminator, PVOID Addr
+);
+
+static bool RevertToBytesViaWinApi(
+    const char (*in_ips)[16],
+    size_t     in_ip_count,
+    uint8_t*   out_bytes,
+    size_t     out_max_len,
+    size_t*    out_len
+) {
+    if (!in_ips || !out_bytes || !out_len || in_ip_count == 0) return false;
+
+    size_t required = in_ip_count * 4;
+    if (out_max_len < required) return false;
+
+    HMODULE hNtdll = GetModuleHandleA("ntdll.dll");
+    if (!hNtdll) return false;
+
+    auto pRtlIpv4StringToAddressA = (fnRtlIpv4StringToAddressA)GetProcAddress(
+        hNtdll, "RtlIpv4StringToAddressA"
+    );
+    if (!pRtlIpv4StringToAddressA) return false;
+
+    PCSTR term = nullptr;
+    for (size_t i = 0; i < in_ip_count; ++i) {
+        if (pRtlIpv4StringToAddressA(in_ips[i], TRUE, &term, out_bytes + (i * 4)) != 0) {
+            return false;
+        }
+    }
+
+    *out_len = required;
+    return true;
+}
+)");
 }
 
 
