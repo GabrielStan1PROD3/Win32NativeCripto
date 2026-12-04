@@ -54,7 +54,7 @@ public:
 
 	virtual void PrintEncryptionInstructions()  = 0;
 	virtual void PrintDecryptionCode()			= 0;
-	~ITransformer() = default;
+	virtual ~ITransformer() = default;
 };
 struct EncryptorEntry
 {

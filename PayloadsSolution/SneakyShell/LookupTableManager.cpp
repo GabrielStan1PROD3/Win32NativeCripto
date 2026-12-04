@@ -29,12 +29,12 @@ const size_t LookupTableManager::GetEncryptionCount() const
 
 const char* LookupTableManager::GetObfuscationName(size_t choice) const
 {
-	if (choice <= 0 || choice >= OBF_ARR_SIZE) return nullptr;
+	if (choice < 0 || choice > OBF_ARR_SIZE) return nullptr;
 	return _tables._obfuscationEntryes[choice].name;
 }
 const char* LookupTableManager::GetEncryptionName(size_t choice) const
 {
-	if (choice <= 0 || choice >= ENC_ARR_SIZE) return nullptr;
+	if (choice <0 || choice > ENC_ARR_SIZE) return nullptr;
 	return _tables._encryptorEntryes[choice].name;
 }
 
