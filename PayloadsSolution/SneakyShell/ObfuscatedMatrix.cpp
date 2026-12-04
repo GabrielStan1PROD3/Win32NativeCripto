@@ -120,7 +120,7 @@ bool ObfuscatedMatrix::AllocateMemory()
 		if (!_payload) return false;
 		for (size_t i = 0; i < _chunks; ++i)
 		{
-			_payload[i] = reinterpret_cast<unsigned char*>(HeapAlloc(hHeap, 0, _chunks));
+			_payload[i] = reinterpret_cast<unsigned char*>(HeapAlloc(hHeap, 0, _size));
 			if (!_payload[i])
 			{
 					for (size_t j = 0; j < i; ++j)

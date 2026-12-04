@@ -219,7 +219,7 @@ bool IPv4Obfuscation::Reverse(
 
 
 	unsigned char** m  = matrix.GetPayload();
-	if (!shellCode && !initSize) return false;
+	if (!shellCode || !initSize) return false;
 	if(chunk   == 0     ||
 	   stringSize  == 0 ||
 	   paddingSize == 0 ||

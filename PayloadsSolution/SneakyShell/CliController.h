@@ -109,7 +109,7 @@ public:
 		if(_userChoices[0] == OBFUSCATION_TYPE)
 		{
 			 ITransformer* transformer = _tableManager.GetTransformationEntry(_userChoices[1]);
-			 if (!transformer);
+			 if (!transformer) return false;
 			 transformer->Transform(
 				 *_parser.GetBuffer(), 
 				 *_parser.GetSize(),
