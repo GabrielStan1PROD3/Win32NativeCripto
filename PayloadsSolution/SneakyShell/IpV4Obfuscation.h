@@ -23,7 +23,7 @@ public:
 	// Inherited via ITransformer
 	void PrintEncryptionInstructions() override;
 	void PrintDecryptionCode()		   override;
-	void DeleteAndZero() override;
+
 
 	
 	bool Transform(

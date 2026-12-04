@@ -164,9 +164,6 @@ static bool RevertToBytesViaWinApi(
 }
 
 
-void IPv4Obfuscation::DeleteAndZero()
-{
-}
 
 bool IPv4Obfuscation::Transform(
 	IN unsigned char* pShellcode,

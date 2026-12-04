@@ -7,11 +7,11 @@ class CliController
 public:
 
 private:
-	ObfuscatedMatrix	 _obfuscatedMatrix = {};
-	HANDLE				 _hConsoleOut = { nullptr };
-	HANDLE				 _hConsoleIn = { nullptr };
-	LookupTables		 _tables = {};
-	InputParser			 _parsedBuffer = {};
-	int					 _userChoices[3] = {};
+	ObfuscatedMatrix	 _obfuscatedMatrix = { };
+	LookupTables		 _tables		   = { };
+	InputParser			 _parsedBuffer	   = { };
+	int					 _userChoices[3]   = { };
+	HANDLE				 _hConsoleOut	   = { nullptr };
+	HANDLE				 _hConsoleIn	   = { nullptr };
 };
 
