@@ -1,7 +1,7 @@
 #pragma once
 #include <Windows.h>
 #include <stdio.h>
-
+#include "ObfuscatedMatrix.h"
 static void DumpHexMemory(IN const unsigned char* data,IN size_t bufferSize)
 {
 	if (!data || bufferSize == 0) return;
@@ -32,7 +32,18 @@ static void DumpHexMemory(IN const unsigned char* data,IN size_t bufferSize)
 		printf("|\n");
 	}
 }
-
+static void DumpHexMemory(IN ObfuscatedMatrix& m)
+{
+	size_t chunks = m.GetChunkSize();
+	size_t stringSize = m.GetStringSize();
+	unsigned char** payload = m.GetPayload();
+	if (!payload || chunks == 0 || stringSize == 0) return;
+		for (size_t i = { 0 }; i < chunks; ++i)
+		{	if (!payload[i]) continue;
+			
+			DumpHexMemory(payload[i], stringSize);
+		}
+}
 
 
 static void DumpRawBytes(IN const unsigned char* data, IN size_t bufferSize)
@@ -50,3 +61,18 @@ static void DumpRawBytes(IN const unsigned char* data, IN size_t bufferSize)
 	};	
 	printf("\n};\n");
 };
+static void DumpRawStrings(IN ObfuscatedMatrix& m)
+{
+	size_t chunks			= m.GetChunkSize();
+	size_t stringSize		= m.GetStringSize();
+	unsigned char** payload = m.GetPayload();
+	if (!payload || chunks == 0 || m.GetStringSize() == 0) return;
+
+	printf("const char hiddenArray[%zu][%zu] = {\n",chunks,stringSize);
+	for(size_t i = 0 ;  i < chunks ; ++ i)
+	{
+		if (i > 0&&i % 4 == 0) printf("\n");
+		i == chunks - 1 ? printf("\"%s\"", payload[i]) : printf("\"%s\", ", payload[i]);
+	}
+	printf("\n};\n");
+}

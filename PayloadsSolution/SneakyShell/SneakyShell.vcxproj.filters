@@ -51,6 +51,9 @@
     <ClCompile Include="CliController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="LookupTableManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Interfaces.h">
@@ -96,6 +99,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CliController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Console.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LookupTableManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

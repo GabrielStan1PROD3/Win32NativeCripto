@@ -1,4 +1,6 @@
 	#pragma once
+	#define ENCRYPTION_TYPE 1
+	#define OBFUSCATION_TYPE 2
 	namespace Constant 
 	{
 		constexpr size_t IPV4_ARRAY_CAPACITY		 =   16;
@@ -8,8 +10,11 @@
 		constexpr size_t AES_KEY_SIZE				 =   32;
 		constexpr size_t MAX_KEY_SIZE				 =	 64;
 		constexpr size_t RC4_KEY_SIZE			   	 =	256;
-		constexpr size_t INPUT_CAPACITY				 = 4096;
+		constexpr size_t INPUT_CAPACITY				 = 8192;
 		constexpr size_t AES_BLOCK_SIZE				 =	 16;
+		constexpr size_t OBF_ARR_SIZE				 =	  1;
+		constexpr size_t ENC_ARR_SIZE				 =	  4;
+		constexpr size_t LOOKUP_NAME_SIZE			 =	 64;
 		
 
 	}

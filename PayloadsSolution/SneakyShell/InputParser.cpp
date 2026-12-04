@@ -150,6 +150,22 @@ size_t* InputParser::GetSize()
 	return &size;
 }
 
+bool InputParser::TryParseUInt32(unsigned char* str, int& out)
+{
+
+		if (!str || *str < '0' || *str > '9') return false;
+
+		int val = 0;
+		while (*str >= '0' && *str <= '9') {
+			if (val >= INT_MAX) break;
+			val = val * 10 + (int)(*str - '0');
+			++str;
+		}
+		out = val;
+		return true;
+	
+}
+
 InputParser::~InputParser()
 {
 	closeBuffer(parsedBuffer,size);

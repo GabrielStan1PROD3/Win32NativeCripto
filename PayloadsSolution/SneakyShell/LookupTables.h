@@ -6,16 +6,15 @@
 #include "Rc4Encryptor.h"
 #include "IpV4Obfuscation.h"
 //# grows or shrinks just adjust here 
-constexpr size_t OBF_ARR_SIZE = 1;
-constexpr size_t ENC_ARR_SIZE = 4;
-
+#include "Constants.h"
+using namespace Constant;
 class LookupTables
 {
 
 public:
 
-	TransformerEntry _obfuscationEntryes[OBF_ARR_SIZE]   = {};
-	EncryptorEntry   _encryptorEntryes[ENC_ARR_SIZE]	 = {};
+	TransformerEntry _obfuscationEntryes[OBF_ARR_SIZE]   = { };
+	EncryptorEntry   _encryptorEntryes[ENC_ARR_SIZE]	 = { };
 	LookupTables()
 	{
 		_encryptionInstances();
