@@ -49,7 +49,7 @@ public:
 	
 	virtual bool  Reverse(
 		IN ObfuscatedMatrix& matrix,
-		IN_OUT unsigned char** shellCode,
+		IN_OUT unsigned char* shellCode,
 		IN_OUT size_t* initSize) = 0;
 
 	virtual void DeleteAndZero()				= 0;

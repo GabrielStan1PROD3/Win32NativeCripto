@@ -115,10 +115,34 @@ bool IPv4Obfuscation::Transform(
 
 bool IPv4Obfuscation::Reverse(
 	IN ObfuscatedMatrix& matrix,
-	IN unsigned char** shellCode,
+	IN unsigned char* shellCode,
 	OUT size_t* initSize)
 {
+	size_t chunk			= matrix.GetChunkSize();
+	size_t stringSize		= matrix.GetStringSize();
+	size_t paddingSize		= matrix.GetPaddingSize();
+	size_t arrayPaddedSize  = chunk * 4;
+	size_t finalArraySize   = arrayPaddedSize - paddingSize;
+
+
+	unsigned char** m  = matrix.GetPayload();
+	if (!shellCode && !initSize) return false;
+	if(chunk   == 0     ||
+	   stringSize  == 0 ||
+	   paddingSize == 0 ||
+	   !m)
 	return false;
+
+	for(size_t i = 0, j=0 ; i < chunk && j < arrayPaddedSize ; ++i, j+=4)
+	{
+		RevertToShell(m[i], (shellCode + j));
+	}
+	for(size_t i = finalArraySize ; i< arrayPaddedSize ; ++i )
+	{
+		shellCode[i] = '\0';
+	}
+	*initSize = finalArraySize;
+	return true;
 }
 
 

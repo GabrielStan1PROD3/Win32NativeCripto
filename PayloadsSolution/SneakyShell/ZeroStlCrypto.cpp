@@ -25,11 +25,18 @@ int main(int argc, char **argv)
 {
     ObfuscatedMatrix m{};
     IPv4Obfuscation obf{};
+    size_t finalSize = 0;
     obf.Transform(data, 200, m);
 
     for (size_t i = 0 ; i < m.GetChunkSize(); ++ i)
     {
         printf("%s\n", m.GetPayload()[i]);
+    }
+    obf.Reverse(m,data, &finalSize);
+    for(size_t i = 0 ; i < finalSize;++i )
+    {
+        if (i > 0 && i % 10 == 0) printf("\n");
+        printf("0x%02X ", data[i]);
     }
     
  	return 0;

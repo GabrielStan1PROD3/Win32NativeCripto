@@ -4,6 +4,9 @@
 #include "InputParser.h"
 class CliController
 {
+public:
+
+private:
 	ObfuscatedMatrix	 _obfuscatedMatrix = {};
 	HANDLE				 _hConsoleOut = { nullptr };
 	HANDLE				 _hConsoleIn = { nullptr };

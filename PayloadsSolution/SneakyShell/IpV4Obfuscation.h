@@ -33,7 +33,7 @@ public:
 
 	bool Reverse(
 		IN ObfuscatedMatrix& matrix, 
-		IN unsigned char** shellCode, 
+		IN unsigned char* shellCode, 
 		OUT size_t* initSize) override;
 
 };
