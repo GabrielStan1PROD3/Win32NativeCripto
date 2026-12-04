@@ -3,6 +3,8 @@
 class XorPositionDependendEncryption : public IEncryptor
 {
 public:
+	void PrintEncryptionInstructions() override;
+	void PrintDecryptionCode()		   override;
 
 	bool Encrypt(
 		IN unsigned char* buffer,
@@ -22,7 +24,6 @@ public:
 		IN bool alocateBySystem,
 		IN_OUT unsigned char** dencryptedBuffer,
 		IN_OUT size_t* eBufferSize) override;
-
 	bool DeleteAndZero(IN unsigned char* buffer, IN size_t size) override;
 };
 

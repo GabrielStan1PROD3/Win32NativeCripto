@@ -10,5 +10,6 @@
 		constexpr size_t RC4_KEY_SIZE			   	 =	256;
 		constexpr size_t INPUT_CAPACITY				 = 4096;
 		constexpr size_t AES_BLOCK_SIZE				 =	 16;
+		
 
 	}

@@ -45,6 +45,12 @@
     <ClCompile Include="IpV4Obfuscation.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ObfuscatedMatrix.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CliController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Interfaces.h">
@@ -83,10 +89,13 @@
     <ClInclude Include="Dumper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="UserInteractionInterface.h">
+    <ClInclude Include="LookupTables.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="LookupTables.h">
+    <ClInclude Include="ObfuscatedMatrix.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CliController.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,14 +1,15 @@
 #include "IpV4Obfuscation.h"
 
-void IpV4Obfuscation::GenerateIpv4(IN unsigned char (& bytes)[Constant::IPV4],
-	OUT unsigned char (&outIp)[Constant::IPV4_ARRAY_CAPACITY])
+void IPv4Obfuscation::GenerateIpv4(
+	IN  unsigned char *bytes,
+	OUT unsigned char *outIp)
 {
 	size_t position = 0;
-	for (size_t i = 0 ; i < 4 ; ++i)
+	for (size_t i = 0 ; i < Constant::IPV4; ++i)
 	{
 		
 		unsigned char byte = bytes[i];
-		if (i > 0) outIp[i] = '.';
+		if (i > 0) outIp[position++] = '.';
 		if (byte >= 100)
 		{
 			outIp[position++] = static_cast<unsigned char>('0' +  byte / 100);
@@ -28,13 +29,13 @@ void IpV4Obfuscation::GenerateIpv4(IN unsigned char (& bytes)[Constant::IPV4],
 	outIp[position] = '\0';
 }
 
-void IpV4Obfuscation::RevertToShell(
-	IN unsigned char(&inIp)[Constant::IPV4_ARRAY_CAPACITY],
-	OUT unsigned char(&pOutBytes)[Constant::IPV4])
+void IPv4Obfuscation::RevertToShell(
+	IN  unsigned char *inIp,
+	OUT unsigned char *outBytes)
 {
-	constexpr  unsigned char zeroAscii = { 48 }; // 0 ascii
-	unsigned  char currentValue		   = { 0 };	 // one byte number 
-	size_t byteIndex				   = { 0 };   // index of byte 
+	constexpr  unsigned char zeroAscii = { 48 };	// 0 ascii
+	unsigned  char currentValue		   = { 0 };		// one byte number 
+	size_t byteIndex				   = { 0 };		// index of byte 
 	
 	for (size_t i = 0 ; i < Constant::IPV4_ARRAY_CAPACITY ; ++i)
 	{
@@ -42,7 +43,7 @@ void IpV4Obfuscation::RevertToShell(
 		char c = inIp[i];
 		if (c == 0 || c =='.')
 		{
-			pOutBytes[byteIndex++] = currentValue;
+			outBytes[byteIndex++] = currentValue;
 			currentValue = 0;
 
 			if (c == '\0' || byteIndex == 4) break;
@@ -57,28 +58,68 @@ void IpV4Obfuscation::RevertToShell(
 
 
 
-void IpV4Obfuscation::DeleteAndZero()
+void IPv4Obfuscation::PrintEncryptionInstructions()
+{
+
+}
+
+void IPv4Obfuscation::PrintDecryptionCode()
 {
 }
 
-bool IpV4Obfuscation::Transform(
+
+void IPv4Obfuscation::DeleteAndZero()
+{
+}
+
+bool IPv4Obfuscation::Transform(
 	IN unsigned char* pShellcode,
 	IN size_t sShellcodeSize,
-	IN bool allocateBySystem,
-	IN_OUT unsigned char** pPaddedObfuscated,
-	IN_OUT size_t finalSize)
+	OUT ObfuscatedMatrix& matrix)
+{
+	unsigned char** ppMatrix     = { nullptr };
+	unsigned char* pPaddedBuffer = { nullptr };
+	size_t stringCapacity        = { Constant::IPV4_ARRAY_CAPACITY };
+	size_t chunkSize			 = { 0 };
+	size_t paddedSize			 = { 0 };
+	size_t paddingSize		     = { 0 };
+
+	if (!pShellcode || sShellcodeSize == 0) 
+		return false;
+	
+
+	if(!_padder.PKCS7PadBuffer(pShellcode, sShellcodeSize)) 
+		return false;
+	
+	paddedSize    = _padder.GetSize();
+	chunkSize	  = _padder.GetSize() / Constant::IPV4;
+	paddingSize   = _padder.GetPaddingSize();
+	pPaddedBuffer = _padder.GetPaddedBuffer();
+	
+	matrix.SetChunkSize(chunkSize);
+	matrix.SetStringSize(stringCapacity);
+	matrix.SetPaddingSize(paddingSize);
+	
+	if (!matrix.AllocateMemory()) return false;
+
+	ppMatrix = matrix.GetPayload();
+
+	for (size_t i = { 0 }, j = { 0 }; i < paddedSize && j < chunkSize; i += 4, ++j)
+	{
+		
+		GenerateIpv4(pPaddedBuffer + i, ppMatrix[j]);
+	}
+
+	return true;
+}
+
+bool IPv4Obfuscation::Reverse(
+	IN ObfuscatedMatrix& matrix,
+	IN unsigned char** shellCode,
+	OUT size_t* initSize)
 {
 	return false;
 }
 
-bool IpV4Obfuscation::Reverse(
-	IN unsigned char* pIpArray,
-	IN size_t sIpArraySize,
-	IN bool allocateBySystem,
-	IN_OUT unsigned char** shellCode,
-	IN_OUT size_t initSize)
-{
-	return false;
-}
 
 

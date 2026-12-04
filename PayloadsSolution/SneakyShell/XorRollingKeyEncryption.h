@@ -3,7 +3,8 @@
 class XorRollingKeyEncryption :public  IEncryptor 
 {
 	public:
-
+		void PrintEncryptionInstructions() override;
+		void PrintDecryptionCode()		   override;
 		bool Encrypt(
 			IN unsigned char* buffer,
 			IN size_t bufferlength,

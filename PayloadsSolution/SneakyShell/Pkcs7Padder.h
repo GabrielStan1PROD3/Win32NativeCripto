@@ -12,6 +12,7 @@ public:
 	unsigned char* GetPaddedBuffer();
 	size_t GetSize();
 	size_t GetBlockSize();
+	size_t GetPaddingSize();
 	bool PKCS7PadBuffer(unsigned char* buffer, size_t bufferSize);
 	
 	Pkcs7Padder(const Pkcs7Padder& other);

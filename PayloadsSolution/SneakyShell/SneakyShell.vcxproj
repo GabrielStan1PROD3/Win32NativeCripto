@@ -142,8 +142,10 @@
   <ItemGroup>
     <ClCompile Include="AesEncryption.cpp" />
     <ClCompile Include="AesOperations.cpp" />
+    <ClCompile Include="CliController.cpp" />
     <ClCompile Include="InputParser.cpp" />
     <ClCompile Include="IpV4Obfuscation.cpp" />
+    <ClCompile Include="ObfuscatedMatrix.cpp" />
     <ClCompile Include="Pkcs7Padder.cpp" />
     <ClCompile Include="Rc4Encryptor.cpp" />
     <ClCompile Include="ZeroStlCrypto.cpp" />
@@ -154,15 +156,16 @@
   <ItemGroup>
     <ClInclude Include="AesEncryption.h" />
     <ClInclude Include="AesOperations.h" />
+    <ClInclude Include="CliController.h" />
     <ClInclude Include="Constants.h" />
     <ClInclude Include="Dumper.h" />
     <ClInclude Include="InputParser.h" />
     <ClInclude Include="Interfaces.h" />
     <ClInclude Include="IpV4Obfuscation.h" />
     <ClInclude Include="LookupTables.h" />
+    <ClInclude Include="ObfuscatedMatrix.h" />
     <ClInclude Include="Pkcs7Padder.h" />
     <ClInclude Include="Rc4Encryptor.h" />
-    <ClInclude Include="UserInteractionInterface.h" />
     <ClInclude Include="XorEncryption.h" />
     <ClInclude Include="XorPositionDependendEncryption.h" />
     <ClInclude Include="XorRollingKeyEncryption.h" />

@@ -66,3 +66,46 @@ bool XorRollingKeyEncryption::DeleteAndZero(IN unsigned char* buffer, IN size_t 
 
     return ::HeapFree(GetProcessHeap(), 0, buffer);
 }
+void XorRollingKeyEncryption::PrintEncryptionInstructions()
+{
+    static constexpr const char* kInstructions =
+        "Rolling-Key XOR Encryption\n"
+        "Requirements:\n"
+        "[i] Input buffer must be valid and at least 1 byte long.\n"
+        "[i] Key must be a valid string / byte array (minimum 1 character).\n"
+        "[i] Output buffer has the exact same size as the input (1:1).\n"
+        "Decryption usage:\n"
+        "[i] Symmetric: use the exact same key and keySize for decryption.\n"
+        "[i] Position-derived mask: each byte is XORed with (key[i % keySize] ^ (unsigned char)(i * 0xEA) ^ (unsigned char)(i >> 3)).\n"
+        "[i] Decrypt from index 0; decrypting a sub-slice without its original offset produces corrupted bytes.\n"
+        "[i] XorRollingDecrypt() works in-place; keep the encrypted array writable (do not mark it const).\n"
+        "[i] For C-string keys, exclude the null terminator (sizeof(key) - 1) if it was not part of encryption.\n"
+        "[i] Check the bool return value (false on null pointers or zero length).\n"
+        "Example:\n"
+        "[i]   if (!XorRollingDecrypt(payload, sizeof(payload), key, keySize)) { /* error */ }\n";
+
+    printf("%s", kInstructions);
+}
+
+void XorRollingKeyEncryption::PrintDecryptionCode()
+{
+    static constexpr const char* kXorRollingDecryptStub = R"(
+bool XorRollingDecrypt(unsigned char* data, size_t dataSize, const unsigned char* key, size_t keySize)
+{
+    if (!data || !key || dataSize == 0 || keySize == 0)
+        return false;
+
+    for (size_t i = 0; i < dataSize; ++i)
+    {
+        data[i] ^= key[i % keySize] ^
+                   static_cast<unsigned char>(i * 0xEA) ^  //you can use any odd number insead of 0xEA
+                   static_cast<unsigned char>(i >> 3);
+   
+    }
+
+    return true;
+}
+)";
+
+    printf("%s", kXorRollingDecryptStub);
+}

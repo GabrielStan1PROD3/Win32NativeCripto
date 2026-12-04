@@ -8,14 +8,14 @@ class InputParser
 
 public:
 	InputParser() = default;
-	void ParseInput(const  char* buffer, size_t bufferSize);
+	void ParseInput(const unsigned char* buffer, size_t bufferSize);
 	
 	InputParser(const InputParser& inputParser);
 	InputParser(InputParser&& inputParser) noexcept;
 	InputParser& operator =(const InputParser& inputParser);
 	InputParser& operator =(InputParser&& inputParser) noexcept;
-	unsigned char* GetBuffer();
-	size_t  GetSize();
+	unsigned char** GetBuffer();
+	size_t*  GetSize();
 	~InputParser();
 
 private:

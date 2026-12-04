@@ -1,5 +1,7 @@
 #pragma once
 #include "Constants.h"
+#include "ObfuscatedMatrix.h"
+#include <stdio.h>
 #ifndef IN
 #define IN
 #endif
@@ -32,6 +34,8 @@ public :
 		IN_OUT size_t* eBufferSize) = 0;
 	
 	virtual bool DeleteAndZero(IN unsigned char* buffer, IN size_t size) = 0;
+	virtual void PrintEncryptionInstructions()							 = 0;
+	virtual void PrintDecryptionCode()									 = 0;
 	virtual ~IEncryptor() = default;
 	 
 };
@@ -41,18 +45,16 @@ public:
 	virtual bool  Transform(
 		IN unsigned char* pShellcode,
 		IN size_t sShellcodeSize,
-		IN bool allocateBySystem,
-		IN_OUT unsigned char** pPaddedObfuscated,
-		IN_OUT size_t finalSize) = 0;
+		OUT ObfuscatedMatrix& matrix) = 0;
 	
 	virtual bool  Reverse(
-		IN unsigned char* pIpArray,
-		IN size_t sIpArraySize,
-		IN bool allocateBySystem,
+		IN ObfuscatedMatrix& matrix,
 		IN_OUT unsigned char** shellCode,
-		IN_OUT size_t initSize) = 0;
+		IN_OUT size_t* initSize) = 0;
 
-	virtual void  DeleteAndZero()	 = 0;
+	virtual void DeleteAndZero()				= 0;
+	virtual void PrintEncryptionInstructions()  = 0;
+	virtual void PrintDecryptionCode()			= 0;
 	~ITransformer() = default;
 };
 struct EncryptorEntry
@@ -68,12 +70,3 @@ struct TransformerEntry
 	ITransformer* instance;
 };
 
-struct UserData
-{
-	unsigned char* user_payload;
-	unsigned char* algorithmChoice;
-	size_t size;
-	size_t capacity;
-	unsigned char userKey[Constant::MAX_KEY_SIZE];
-	size_t keySize;
-};

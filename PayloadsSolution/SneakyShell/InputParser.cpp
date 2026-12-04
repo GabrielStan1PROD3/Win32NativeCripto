@@ -30,7 +30,7 @@ void InputParser::forceDefault()
 
 
 
-void InputParser::ParseInput(const  char* buffer, size_t bufferSize)
+void InputParser::ParseInput(const  unsigned char* buffer, size_t bufferSize)
 {
 	closeBuffer(parsedBuffer, bufferSize);
 	
@@ -140,14 +140,14 @@ InputParser& InputParser::operator=(InputParser&& other) noexcept
 	return *this;
 }
 
-unsigned char* InputParser::GetBuffer()
+unsigned char** InputParser::GetBuffer()
 {
-	return parsedBuffer;
+	return &parsedBuffer;
 }
 
-size_t InputParser::GetSize()
+size_t* InputParser::GetSize()
 {
-	return size;
+	return &size;
 }
 
 InputParser::~InputParser()

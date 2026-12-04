@@ -36,6 +36,11 @@ size_t Pkcs7Padder::GetBlockSize()
 	return _blockSize;
 }
 
+size_t Pkcs7Padder::GetPaddingSize()
+{
+	return _paddingSize;
+}
+
 bool Pkcs7Padder::PKCS7PadBuffer(unsigned char* buffer, size_t bufferSize)
 {
 	if (!buffer || bufferSize == 0) return false;
