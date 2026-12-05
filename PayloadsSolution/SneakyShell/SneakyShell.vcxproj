@@ -145,6 +145,7 @@
     <ClCompile Include="CliController.cpp" />
     <ClCompile Include="InputParser.cpp" />
     <ClCompile Include="IpV4Obfuscation.cpp" />
+    <ClCompile Include="Ipv6Obfuscation.cpp" />
     <ClCompile Include="LookupTableManager.cpp" />
     <ClCompile Include="ObfuscatedMatrix.cpp" />
     <ClCompile Include="Pkcs7Padder.cpp" />
@@ -164,6 +165,7 @@
     <ClInclude Include="InputParser.h" />
     <ClInclude Include="Interfaces.h" />
     <ClInclude Include="IpV4Obfuscation.h" />
+    <ClInclude Include="Ipv6Obfuscation.h" />
     <ClInclude Include="LookupTableManager.h" />
     <ClInclude Include="LookupTables.h" />
     <ClInclude Include="ObfuscatedMatrix.h" />

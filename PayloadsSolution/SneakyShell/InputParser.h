@@ -14,13 +14,15 @@ public:
 	InputParser(InputParser&& inputParser) noexcept;
 	InputParser& operator =(const InputParser& inputParser);
 	InputParser& operator =(InputParser&& inputParser) noexcept;
+	
+	int HexToNibble(char c);
 	unsigned char** GetBuffer();
 	size_t*  GetSize();
 	static bool TryParseUInt32(unsigned char* str, int& out);
+	
 	~InputParser();
 
 private:
-	int hexToNibble(char c);
 	void closeBuffer(unsigned char* parsedBuffer, size_t size);
 	void forceDefault();
 };

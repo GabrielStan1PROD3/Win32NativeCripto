@@ -181,7 +181,7 @@ bool IPv4Obfuscation::Transform(
 		return false;
 	
 
-	if(!_padder.PKCS7PadBuffer(pShellcode, sShellcodeSize)) 
+	if(!_padder.PKCS7PadBuffer(pShellcode, sShellcodeSize))
 		return false;
 	
 	paddedSize    = _padder.GetSize();
@@ -197,7 +197,7 @@ bool IPv4Obfuscation::Transform(
 
 	ppMatrix = matrix.GetPayload();
 
-	for (size_t i = { 0 }, j = { 0 }; i < paddedSize && j < chunkSize; i += 4, ++j)
+	for (size_t i = { 0 }, j = { 0 }; i < paddedSize && j < chunkSize; i += Constant::IPV4, ++j)
 	{
 		
 		GenerateIpv4(pPaddedBuffer + i, ppMatrix[j]);
@@ -214,19 +214,16 @@ bool IPv4Obfuscation::Reverse(
 	size_t chunk			= matrix.GetChunkSize();
 	size_t stringSize		= matrix.GetStringSize();
 	size_t paddingSize		= matrix.GetPaddingSize();
-	size_t arrayPaddedSize  = chunk * 4;
+	size_t arrayPaddedSize  = chunk * Constant::IPV4;
 	size_t finalArraySize   = arrayPaddedSize - paddingSize;
 
 
 	unsigned char** m  = matrix.GetPayload();
 	if (!shellCode || !initSize) return false;
-	if(chunk   == 0     ||
-	   stringSize  == 0 ||
-	   paddingSize == 0 ||
-	   !m)
+	if(chunk == 0  || stringSize  == 0 || paddingSize == 0 ||!m)
 	return false;
 
-	for(size_t i = 0, j=0 ; i < chunk && j < arrayPaddedSize ; ++i, j+=4)
+	for(size_t i = 0, j = 0 ; i < chunk && j < arrayPaddedSize ; ++i, j+= Constant::IPV4)
 	{
 		RevertToShell(m[i], (shellCode + j));
 	}

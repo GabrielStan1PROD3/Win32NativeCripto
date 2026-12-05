@@ -1,7 +1,7 @@
 #include "InputParser.h"
 #include <windows.h>
 #include "Constants.h"
-int InputParser::hexToNibble(char c)
+int InputParser::HexToNibble(char c)
 	{
 		if (c >= '0' && c <= '9') return c - '0';
 		if (c >= 'a' && c <= 'f') return c - 'a' + 10;
@@ -50,9 +50,9 @@ void InputParser::ParseInput(const  unsigned char* buffer, size_t bufferSize)
 	for(size_t i = 0 ; i < bufferSize ; ++ i)
 	{
 
-	  highPart = hexToNibble(buffer[i]);
+	  highPart = HexToNibble(buffer[i]);
 	  
-	  if (i + 1 < bufferSize) { lowPart = hexToNibble(buffer[i + 1]); }
+	  if (i + 1 < bufferSize) { lowPart = HexToNibble(buffer[i + 1]); }
 	  else { lowPart = -1; };
 
 		if ( highPart != -1 && lowPart != -1)

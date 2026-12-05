@@ -3,7 +3,7 @@
 class ObfuscatedMatrix
 {
 
-	unsigned char** _payload = {nullptr};
+	unsigned char** _payload = { nullptr };
 	size_t  _chunks	 	 = { 0 };
 	size_t  _size		 = { 0 };
 	size_t  _paddingSize = { 0 };

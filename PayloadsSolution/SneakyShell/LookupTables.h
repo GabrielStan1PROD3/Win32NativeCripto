@@ -5,6 +5,7 @@
 #include "XorPositionDependendEncryption.h"
 #include "Rc4Encryptor.h"
 #include "IpV4Obfuscation.h"
+#include "Ipv6Obfuscation.h"
 //# grows or shrinks just adjust here 
 #include "Constants.h"
 using namespace Constant;
@@ -50,7 +51,9 @@ private:
 	void _obfuscationInstances()
 	{
 		_obfuscationEntryes[0].instance = new IPv4Obfuscation();
-		_obfuscationEntryes[0].name		= "IPv4 Obfuscation";
+		_obfuscationEntryes[0].name	    = "IPv4 Obfuscation";
+		_obfuscationEntryes[1].instance = new Ipv6Obfuscation();
+		_obfuscationEntryes[1].name		= "IPv6 Obfuscation";
 	}
 	void _freeTables()
 	{
