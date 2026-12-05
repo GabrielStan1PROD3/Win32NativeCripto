@@ -57,6 +57,9 @@
     <ClCompile Include="Ipv6Obfuscation.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="MacObfuscation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Interfaces.h">
@@ -111,6 +114,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Ipv6Obfuscation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MacObfuscation.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

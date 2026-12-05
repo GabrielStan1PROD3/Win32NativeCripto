@@ -147,6 +147,7 @@
     <ClCompile Include="IpV4Obfuscation.cpp" />
     <ClCompile Include="Ipv6Obfuscation.cpp" />
     <ClCompile Include="LookupTableManager.cpp" />
+    <ClCompile Include="MacObfuscation.cpp" />
     <ClCompile Include="ObfuscatedMatrix.cpp" />
     <ClCompile Include="Pkcs7Padder.cpp" />
     <ClCompile Include="Rc4Encryptor.cpp" />
@@ -168,6 +169,7 @@
     <ClInclude Include="Ipv6Obfuscation.h" />
     <ClInclude Include="LookupTableManager.h" />
     <ClInclude Include="LookupTables.h" />
+    <ClInclude Include="MacObfuscation.h" />
     <ClInclude Include="ObfuscatedMatrix.h" />
     <ClInclude Include="Pkcs7Padder.h" />
     <ClInclude Include="Rc4Encryptor.h" />

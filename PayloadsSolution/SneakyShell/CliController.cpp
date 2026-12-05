@@ -113,7 +113,7 @@ bool CliController::UserInputQuestion()
 			_consoleManager.PrintOperationsOptions();
 			_consoleManager.ReadFromConsole(userOperationChoice, sizeof(userOperationChoice));
 			if (!_parser.TryParseUInt32(userOperationChoice, operationChoice))	return false;
-			if (operationChoice < 0 || operationChoice > 4)					return false;
+			if (operationChoice < 0 || operationChoice > 4)						return false;
 			switch (operationChoice)
 			{
 			case 1:

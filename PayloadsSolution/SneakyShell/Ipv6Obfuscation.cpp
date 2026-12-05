@@ -9,7 +9,7 @@ void Ipv6Obfuscation::GenerateIpv6(IN  unsigned char* bytes,
     {
         *outIp++ = HEX[bytes[i] >> 4];
         *outIp++ = HEX[bytes[i] & 0x0F];
-        if((i&1) && i < 15)  //  if (odd &&  ...)
+        if( (i&0x01) && i < (Constant::IPV6 -1) )  //  if (odd &&  ...)
         {
             *outIp++ = ':';
         }
@@ -26,11 +26,11 @@ void Ipv6Obfuscation::RevertToShell(
     unsigned char high = 0;
     unsigned char low = 0;
 
-    for (size_t i = 0; i < 16; ++i)
+    for (size_t i = 0; i < Constant::IPV6; ++i)
     {
         if (*inIp == ':')
         {
-            inIp++;
+            *inIp++;
         }
 
         high = _parser.HexToNibble(*inIp++);

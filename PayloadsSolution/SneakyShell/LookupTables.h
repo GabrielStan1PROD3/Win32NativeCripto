@@ -6,6 +6,7 @@
 #include "Rc4Encryptor.h"
 #include "IpV4Obfuscation.h"
 #include "Ipv6Obfuscation.h"
+#include "MacObfuscation.h"
 //# grows or shrinks just adjust here 
 #include "Constants.h"
 using namespace Constant;
@@ -54,6 +55,8 @@ private:
 		_obfuscationEntryes[0].name	    = "IPv4 Obfuscation";
 		_obfuscationEntryes[1].instance = new Ipv6Obfuscation();
 		_obfuscationEntryes[1].name		= "IPv6 Obfuscation";
+		_obfuscationEntryes[2].instance = new MacObfuscation();
+		_obfuscationEntryes[2].name		= "MAC Obfuscation";
 	}
 	void _freeTables()
 	{

@@ -18,6 +18,7 @@ inline void PrintIntro()
 	 printf("[#] Press < 2 > for Raw Hex Dump\n");
 	 printf("[#] Press < 3 > for Algorithm Info\n");
 	 printf("[#] Press < 4 > for Reverse Operation Code\n");
+	 printf("[#] Press < 0 > for Exit\n");
  }
 	 void PrintChoosenAlgorithm(int userChoice,const LookupTableManager &manager)
 	{
